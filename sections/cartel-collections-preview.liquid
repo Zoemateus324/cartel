@@ -1,0 +1,115 @@
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style cartel-collections"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="cartel-collections__inner">
+    <div class="cartel-collections__header" data-reveal>
+      <h2 class="h3 cartel-collections__heading">{{ section.settings.heading }}</h2>
+      {% if section.settings.subheading != blank %}
+        <p class="paragraph cartel-collections__subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    <div class="cartel-collections__grid">
+      {% liquid
+        assign picked_collections = ''
+        if section.settings.collection_1 != blank
+          assign picked_collections = picked_collections | append: section.settings.collection_1.handle | append: '|'
+        endif
+        if section.settings.collection_2 != blank
+          assign picked_collections = picked_collections | append: section.settings.collection_2.handle | append: '|'
+        endif
+        if section.settings.collection_3 != blank
+          assign picked_collections = picked_collections | append: section.settings.collection_3.handle | append: '|'
+        endif
+        assign picked_collections = picked_collections | split: '|' | compact
+      %}
+
+      {% for collection in picked_collections %}
+        {% assign c = collections[collection] %}
+        {% if c != blank %}
+          <div class="cartel-collections__item" data-reveal>
+            {% render 'resource-card', resource: c, resource_type: 'collection', style: 'overlay', image_aspect_ratio: '1.15' %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .cartel-collections__inner {
+    display: grid;
+    gap: var(--gap-2xl);
+  }
+
+  .cartel-collections__header {
+    max-width: 64ch;
+    display: grid;
+    gap: var(--gap-xs);
+  }
+
+  .cartel-collections__heading {
+    margin: 0;
+  }
+
+  .cartel-collections__subheading {
+    margin: 0;
+    color: var(--cartel-color-text-muted);
+  }
+
+  .cartel-collections__grid {
+    display: grid;
+    gap: var(--gap-lg);
+    grid-template-columns: 1fr;
+  }
+
+  @media screen and (min-width: 750px) {
+    .cartel-collections__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-xl);
+    }
+  }
+
+  .cartel-collections__item .resource-card {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cartel — Collections Preview",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Collections" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Dominus. Signum. Aurum." },
+    { "type": "collection", "id": "collection_1", "label": "Collection 1" },
+    { "type": "collection", "id": "collection_2", "label": "Collection 2" },
+    { "type": "collection", "id": "collection_3", "label": "Collection 3" },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Width",
+      "options": [
+        { "value": "page-width", "label": "Page" },
+        { "value": "full-width", "label": "Full" }
+      ],
+      "default": "page-width"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [
+    {
+      "name": "Cartel — Collections Preview"
+    }
+  ]
+}
+{% endschema %}
+

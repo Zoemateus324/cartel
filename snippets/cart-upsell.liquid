@@ -1,0 +1,65 @@
+{% liquid
+  assign limit = 3
+  assign source_collection = collections.all
+  assign cart_product_ids = ''
+  for item in cart.items
+    assign cart_product_ids = cart_product_ids | append: item.product_id | append: '|'
+  endfor
+  assign cart_product_ids = cart_product_ids | split: '|' | compact
+
+  assign upsell_products = ''
+  for product in source_collection.products
+    unless cart_product_ids contains product.id
+      assign upsell_products = upsell_products | append: product.handle | append: '|'
+    endunless
+    if upsell_products | split: '|' | compact | size >= limit
+      break
+    endif
+  endfor
+  assign upsell_products = upsell_products | split: '|' | compact
+%}
+
+{% if upsell_products.size > 0 %}
+  <div class="cart-upsell" data-reveal>
+    <p class="cart-upsell__heading h6">Complete your look</p>
+    <div class="cart-upsell__grid">
+      {% for handle in upsell_products limit: limit %}
+        {% assign p = all_products[handle] %}
+        {% if p != blank %}
+          <div class="cart-upsell__item" data-reveal>
+            {% render 'resource-card', resource: p, resource_type: 'product', image_aspect_ratio: '1' %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .cart-upsell {
+    padding: var(--padding-lg) 0;
+    border-top: 1px solid rgb(var(--color-border-rgb) / var(--opacity-10-25));
+  }
+
+  .cart-upsell__heading {
+    margin: 0 0 var(--margin-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cartel-color-text-muted);
+  }
+
+  .cart-upsell__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-sm);
+  }
+
+  .cart-upsell__item .resource-card__title {
+    font-size: var(--font-size--body-sm);
+  }
+
+  .cart-upsell__item .price {
+    font-size: var(--font-size--body-sm);
+  }
+{% endstylesheet %}
+

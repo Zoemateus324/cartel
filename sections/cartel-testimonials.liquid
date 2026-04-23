@@ -1,0 +1,150 @@
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style cartel-testimonials"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="cartel-testimonials__inner">
+    <div class="cartel-testimonials__header" data-reveal>
+      <h2 class="h3 cartel-testimonials__heading">{{ section.settings.heading }}</h2>
+      {% if section.settings.subheading != blank %}
+        <p class="paragraph cartel-testimonials__subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    <div class="cartel-testimonials__grid">
+      {% for block in section.blocks %}
+        <figure class="cartel-testimonials__card" {{ block.shopify_attributes }} data-reveal>
+          <blockquote class="cartel-testimonials__quote h5">{{ block.settings.quote }}</blockquote>
+          <figcaption class="cartel-testimonials__meta">
+            <span class="cartel-testimonials__name">{{ block.settings.name }}</span>
+            {% if block.settings.detail != blank %}
+              <span class="cartel-testimonials__detail">{{ block.settings.detail }}</span>
+            {% endif %}
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .cartel-testimonials__inner {
+    display: grid;
+    gap: var(--gap-2xl);
+  }
+
+  .cartel-testimonials__header {
+    max-width: 64ch;
+    display: grid;
+    gap: var(--gap-xs);
+  }
+
+  .cartel-testimonials__heading {
+    margin: 0;
+  }
+
+  .cartel-testimonials__subheading {
+    margin: 0;
+    color: var(--cartel-color-text-muted);
+  }
+
+  .cartel-testimonials__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap-lg);
+  }
+
+  @media screen and (min-width: 750px) {
+    .cartel-testimonials__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-xl);
+    }
+  }
+
+  .cartel-testimonials__card {
+    margin: 0;
+    border-radius: 16px;
+    border: 1px solid var(--cartel-color-border);
+    background: var(--cartel-color-surface);
+    padding: var(--padding-lg);
+    display: grid;
+    gap: var(--gap-md);
+  }
+
+  .cartel-testimonials__quote {
+    margin: 0;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .cartel-testimonials__meta {
+    display: grid;
+    gap: 2px;
+  }
+
+  .cartel-testimonials__name {
+    font-family: var(--font-body--family);
+    font-weight: 600;
+  }
+
+  .cartel-testimonials__detail {
+    color: var(--cartel-color-text-muted);
+    font-family: var(--font-body--family);
+    font-size: var(--font-size--body-sm);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cartel — Testimonials",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What they feel." },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Presence is not asked. It is taken."
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Width",
+      "options": [
+        { "value": "page-width", "label": "Page" },
+        { "value": "full-width", "label": "Full" }
+      ],
+      "default": "page-width"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "quote", "label": "Quote", "default": "“It changes how you walk into a room.”" },
+        { "type": "text", "id": "name", "label": "Name", "default": "A. Ferreira" },
+        { "type": "text", "id": "detail", "label": "Detail", "default": "Dominus Ring" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cartel — Testimonials",
+      "blocks": [
+        { "type": "testimonial", "settings": { "quote": "“It changes how you walk into a room.”", "name": "A. Ferreira", "detail": "Dominus Ring" } },
+        { "type": "testimonial", "settings": { "quote": "“Quiet. Heavy. Exactly the point.”", "name": "L. Santos", "detail": "Signum Chain" } },
+        { "type": "testimonial", "settings": { "quote": "“The kind of piece you don’t explain.”", "name": "M. Oliveira", "detail": "Aurum Bracelet" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

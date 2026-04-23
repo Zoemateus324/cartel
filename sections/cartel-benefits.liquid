@@ -1,0 +1,146 @@
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style cartel-benefits"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="cartel-benefits__inner" data-reveal>
+    <h2 class="cartel-benefits__heading h3">
+      {{- section.settings.heading -}}
+    </h2>
+
+    <div class="cartel-benefits__grid">
+      {% for block in section.blocks %}
+        <div class="cartel-benefits__card" {{ block.shopify_attributes }} data-reveal>
+          <p class="cartel-benefits__title h5">{{ block.settings.title }}</p>
+          <p class="cartel-benefits__text paragraph">{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .cartel-benefits {
+    --benefits-gap: 16px;
+  }
+
+  .cartel-benefits__inner {
+    display: grid;
+    gap: var(--gap-2xl);
+  }
+
+  .cartel-benefits__heading {
+    max-width: 28ch;
+    letter-spacing: -0.02em;
+  }
+
+  .cartel-benefits__grid {
+    display: grid;
+    gap: var(--benefits-gap);
+    grid-template-columns: 1fr;
+  }
+
+  @media screen and (min-width: 750px) {
+    .cartel-benefits__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-xl);
+    }
+  }
+
+  .cartel-benefits__card {
+    border-radius: 16px;
+    border: 1px solid var(--cartel-color-border);
+    background: var(--cartel-color-surface);
+    padding: var(--padding-lg);
+    display: grid;
+    gap: var(--gap-xs);
+  }
+
+  .cartel-benefits__title {
+    margin: 0;
+  }
+
+  .cartel-benefits__text {
+    margin: 0;
+    color: var(--cartel-color-text-muted);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cartel — Benefits",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built for presence."
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Width",
+      "options": [
+        { "value": "page-width", "label": "Page" },
+        { "value": "full-width", "label": "Full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Fast shipping" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Moves like you do. No delays." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cartel — Benefits",
+      "blocks": [
+        { "type": "benefit", "settings": { "title": "Fast shipping", "text": "Moves like you do. No delays." } },
+        { "type": "benefit", "settings": { "title": "High durability", "text": "Made for daily wear. Built to hold." } },
+        { "type": "benefit", "settings": { "title": "Satisfaction guarantee", "text": "If it doesn’t feel right, you’re covered." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

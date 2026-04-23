@@ -1,34 +1,26 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */{
+{
   "sections": {
-    "hero_jVaWmY": {
+    "hero_cartel": {
       "type": "hero",
       "blocks": {
-        "text_YLPk4p": {
+        "headline": {
           "type": "text",
-          "name": "t:names.heading",
+          "name": "Headline",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
+            "text": "<h1>You are in control.</h1>",
+            "width": "fill",
             "max_width": "normal",
             "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
+            "type_preset": "h1",
+            "font": "var(--font-heading--family)",
+            "font_size": "",
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
             "color": "var(--color-foreground-heading)",
             "background": false,
-            "background_color": "#00000026",
+            "background_color": "rgba(0,0,0,0)",
             "corner_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -37,27 +29,50 @@
           },
           "blocks": {}
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "subheadline": {
+          "type": "text",
+          "name": "Subheadline",
           "settings": {
-            "label": "Shop all",
+            "text": "<p>Jewelry that defines presence, without saying a word.</p>",
+            "width": "fill",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "paragraph",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "rgba(0,0,0,0)",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "cta": {
+          "type": "button",
+          "name": "CTA",
+          "settings": {
+            "label": "Shop Collection",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
-            "style_class": "button-secondary",
+            "style_class": "button",
             "width": "fit-content",
             "custom_width": 100,
-            "width_mobile": "fit-content",
+            "width_mobile": "fill",
             "custom_width_mobile": 100
           },
           "blocks": {}
         }
       },
-      "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
+      "block_order": ["headline", "subheadline", "cta"],
+      "name": "Hero",
       "settings": {
         "media_type_1": "image",
         "media_type_2": "image",
@@ -68,32 +83,32 @@
         "open_in_new_tab": false,
         "content_direction": "column",
         "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
+        "horizontal_alignment": "flex-start",
         "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
+        "gap": 16,
         "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "color_scheme": "scheme-6",
+        "section_height": "large",
+        "section_height_custom": 70,
+        "color_scheme": "scheme-1",
         "toggle_overlay": true,
-        "overlay_color": "#12121266",
+        "overlay_color": "#00000099",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "reflection_opacity": 0,
+        "padding-block-start": 120,
+        "padding-block-end": 80
       }
     },
-    "product_list_fa6P9H": {
+    "featured_products": {
       "type": "product-list",
       "blocks": {
         "static-header": {
           "type": "_product-list-content",
-          "name": "t:names.header",
+          "name": "Header",
           "static": true,
           "settings": {
             "content_direction": "row",
@@ -125,24 +140,24 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_list_text_YFtzcL": {
+            "heading": {
               "type": "_product-list-text",
-              "name": "t:names.collection_title",
+              "name": "Heading",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "text": "<h3>Featured pieces</h3>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "h4",
-                "font": "var(--font-body--family)",
+                "font": "var(--font-heading--family)",
                 "font_size": "",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "color": "var(--color-foreground)",
+                "color": "var(--color-foreground-heading)",
                 "background": false,
-                "background_color": "#00000026",
+                "background_color": "rgba(0,0,0,0)",
                 "corner_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -151,11 +166,11 @@
               },
               "blocks": {}
             },
-            "product_list_button_MWeP9V": {
+            "view_all": {
               "type": "_product-list-button",
-              "name": "t:names.product_list_button",
+              "name": "View all",
               "settings": {
-                "label": "View all",
+                "label": "Shop all",
                 "open_in_new_tab": false,
                 "style_class": "link",
                 "width": "fit-content",
@@ -166,17 +181,14 @@
               "blocks": {}
             }
           },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+          "block_order": ["heading", "view_all"]
         },
         "static-product-card": {
           "type": "_product-card",
-          "name": "t:names.product_card",
+          "name": "Product card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
+            "product_card_gap": 8,
             "inherit_color_scheme": true,
             "color_scheme": "",
             "border": "none",
@@ -184,14 +196,14 @@
             "border_opacity": 100,
             "border_radius": 0,
             "padding-block-start": 0,
-            "padding-block-end": 0,
+            "padding-block-end": 8,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_card_gallery_677WP3": {
+            "gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
+              "name": "Media",
               "settings": {
                 "image_ratio": "adapt",
                 "border": "none",
@@ -205,9 +217,9 @@
               },
               "blocks": {}
             },
-            "product_title_YXxMTj": {
+            "title": {
               "type": "product-title",
-              "name": "t:names.product_title",
+              "name": "Title",
               "settings": {
                 "width": "100%",
                 "max_width": "normal",
@@ -221,18 +233,18 @@
                 "wrap": "pretty",
                 "color": "var(--color-foreground)",
                 "background": false,
-                "background_color": "#00000026",
+                "background_color": "rgba(0,0,0,0)",
                 "corner_radius": 0,
-                "padding-block-start": 4,
+                "padding-block-start": 8,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
               "blocks": {}
             },
-            "price_JQzVV4": {
+            "price": {
               "type": "price",
-              "name": "t:names.product_price",
+              "name": "Price",
               "settings": {
                 "show_sale_price_first": true,
                 "show_installments": false,
@@ -254,37 +266,90 @@
               "blocks": {}
             }
           },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+          "block_order": ["gallery", "title", "price"]
         }
       },
-      "name": "Featured collection",
+      "block_order": ["static-header"],
+      "name": "Featured products",
       "settings": {
-        "collection": "all",
+        "collection": "shopify://collections/all",
         "layout_type": "grid",
         "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
+        "max_products": 5,
+        "columns": 5,
         "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
+        "columns_gap": 12,
         "rows_gap": 24,
-        "icons_style": "arrow",
+        "icons_style": "none",
         "icons_shape": "none",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
         "color_scheme": "scheme-1",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "benefits": {
+      "type": "cartel-benefits",
+      "blocks": {
+        "b1": { "type": "benefit", "settings": { "title": "Fast shipping", "text": "Moves like you do. No delays." } },
+        "b2": { "type": "benefit", "settings": { "title": "High durability", "text": "Made for daily wear. Built to hold." } },
+        "b3": { "type": "benefit", "settings": { "title": "Satisfaction guarantee", "text": "If it doesn’t feel right, you’re covered." } }
+      },
+      "block_order": ["b1", "b2", "b3"],
+      "settings": {
+        "heading": "Built for presence.",
+        "section_width": "page-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 64
+      }
+    },
+    "collections_preview": {
+      "type": "cartel-collections-preview",
+      "settings": {
+        "heading": "Collections",
+        "subheading": "Dominus. Signum. Aurum.",
+        "collection_1": "shopify://collections/dominus",
+        "collection_2": "shopify://collections/signum",
+        "collection_3": "shopify://collections/aurum",
+        "section_width": "page-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 64
+      }
+    },
+    "testimonials": {
+      "type": "cartel-testimonials",
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": { "quote": "“It changes how you walk into a room.”", "name": "A. Ferreira", "detail": "Dominus Ring" } },
+        "t2": { "type": "testimonial", "settings": { "quote": "“Quiet. Heavy. Exactly the point.”", "name": "L. Santos", "detail": "Signum Chain" } },
+        "t3": { "type": "testimonial", "settings": { "quote": "“The kind of piece you don’t explain.”", "name": "M. Oliveira", "detail": "Aurum Bracelet" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "heading": "What they feel.",
+        "subheading": "Presence is not asked. It is taken.",
+        "section_width": "page-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 64
+      }
+    },
+    "final_cta": {
+      "type": "cartel-cta-banner",
+      "settings": {
+        "heading": "You don’t wear Cartel. You represent it.",
+        "subheading": "Choose your piece. Own the room.",
+        "button_label": "Shop Collection",
+        "button_link": "shopify://collections/all",
+        "section_width": "page-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 96
       }
     }
   },
-  "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
-  ]
+  "order": ["hero_cartel", "featured_products", "benefits", "collections_preview", "testimonials", "final_cta"]
 }
